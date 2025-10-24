@@ -1,72 +1,97 @@
-# Learn Basics Take-Home Task: Image Packing on PDF
+# 🖼️ Image Packing PDF Generator
 
-## Task Overview
+## 📘 Overview
 
-Your goal is to implement a **Python program** that arranges a set of images of **random sizes and shapes** into a PDF in a way that **minimizes the total space used**, while preserving each image's **original aspect ratio**.
-
-This task tests your understanding of:
-
-- **Rectangle packing algorithms**
-- **Image processing**
-- **PDF generation**
-- **Efficient code design**
+This project arranges a set of images of random sizes and shapes into a **PDF** efficiently, minimizing space while preserving aspect ratios.
+It includes preprocessing (cropping & transparency removal), compression, and a packing algorithm based on **rectangle bin packing (Guillotine method)**.
 
 ---
 
-## Getting Started
+## 🚀 Setup Instructions
 
-1. **Clone the repository** to your local machine.
+### 1️⃣ Create & activate a virtual environment
 
-2. **Create a virtual environment** for the project.
+```bash
+python -m venv venv
+source venv/bin/activate   # macOS/Linux
+venv\Scripts\activate      # Windows
+```
 
-3. **Install dependencies** from `requirements.txt`.
+### 2️⃣ Install dependencies
 
-4. **Generate sample images** using `sample_data_generation.py`.
+```bash
+pip install -r requirements.txt
+```
 
-5. **Read images** from a folder (`input_images/`).  
-   Images may contain **transparent backgrounds** and **random shapes**.
+### 3️⃣ Generate sample images
 
-6. **Preprocess images**:
-   - Remove transparent background (optional for packing optimization)
-   - Crop images to the **bounding box of the visible area**
-   - Preserve **original aspect ratio**
+```bash
+python sample_data_generation.py
+```
 
-7. **Pack images optimally** into pages of a PDF:
-   - Each page can have a **fixed size** (A4, Letter, or configurable)
-   - **Minimize wasted space**
+### 4️⃣ Run the PDF generator
 
-8. **Generate a PDF** (`output.pdf`) with all images properly packed.
-
-9. **Update the requirements.txt file** with the necessary dependencies.
-
-10. **Update README.md** with instructions for running the program.
+```bash
+python task_1_starter_code.py --input_dir input_images --output_pdf output.pdf
+```
 
 ---
 
-## Starter Files
+## ⚙️ Command-line Arguments
 
-| File | Description | Additional Notes |
-|------|-------------| ---------|
-| `sample_data_generation.py` | Script for generating sample images | Run `python sample_data_generation.py` to generate sample images |
-| `input_images/` | Folder containing generated images | Folder will be created if it doesn't exist when the script is run |
-| `task_1_starter_code.py` | Starter template for implementing the packing algorithm |
-| `README.md` | This file | |
-| `requirements.txt` | List of dependencies required to run the program | Install these in a virtual environment |
+| Argument        | Description                              | Default        |
+| --------------- | ---------------------------------------- | -------------- |
+| `--input_dir`   | Folder containing input images           | `input_images` |
+| `--output_pdf`  | Output PDF filename                      | `output.pdf`   |
+| `--page_size`   | Page size for the PDF (`A4` or `LETTER`) | `A4`           |
+| `--compression` | JPEG compression quality (1–100)         | `80`           |
+
 ---
 
-## Steps
+## 🧠 Features
 
-Follow these steps to get started:
+* Removes transparent backgrounds.
+* Compresses images to reduce file size.
+* Packs images efficiently using rectangle packing.
+* Supports CLI with configurable parameters.
+* Handles errors (missing files, invalid images).
 
-1. Create a virtual environment for the project.
-2. Install dependencies from `requirements.txt`.
-3. Run the `sample_data_generation.py` script to generate sample images.
-4. Edit and implement the task in `task_1_starter_code.py`.
-5. Run your solution to generate the output PDF.
+---
 
-## Bonus Points
+## 🧾 Example Usage
 
-1. **Optimize image compression** to reduce file size.
-2. **Implement a command-line interface** for running the program.
-3. **Add documentation** to explain the program's functionality.
-4. **Implement error handling** for handling edge cases.
+```bash
+python task_1_starter_code.py --input_dir input_images --output_pdf packed.pdf --compression 75
+```
+
+---
+
+## 🧩 Output
+
+A generated **output.pdf** file containing all images arranged efficiently on A4 or Letter pages.
+
+---
+
+## 👩‍💻 Dependencies
+
+* **Pillow** — image processing
+* **ReportLab** — PDF generation
+
+Install via:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 📂 Project Structure
+
+```
+├── input_images/              # Folder with generated PNGs
+├── output.pdf                 # Generated PDF
+├── task_1_starter_code.py     # Main script
+├── sample_data_generation.py  # Script to generate test images
+├── requirements.txt
+└── README.md
+```
